@@ -173,6 +173,13 @@
   .important li b{display:block;font-size:1.05rem;color:#1d2433;line-height:1.3}
   .important li span{display:block;font-size:.9rem;color:#5b2a24;margin-top:2px}
   .important .dl{display:inline;font-size:inherit;color:#b42318;margin:0;text-decoration:underline;text-decoration-thickness:2px}
+  .hasmail{display:flex;gap:12px;margin-top:12px;padding:14px;border-radius:12px;background:#effaf4;border:2px solid #1f7a4d}
+  .hasmail[hidden]{display:none}
+  .hm-icon{flex:none;width:30px;height:30px;border-radius:50%;background:#1f7a4d;color:#fff;font-weight:800;display:grid;place-items:center}
+  .hasmail b{display:block;font-size:1.05rem;color:#14532d}
+  .hasmail p{margin:4px 0 6px;font-size:.925rem;color:#1d2433}
+  .hasmail .link{padding:0;text-align:left;font-size:.875rem}
+  .list li .tag{margin-left:8px;font-size:.75rem;padding:1px 7px;border-radius:10px;background:#effaf4;color:#1f7a4d;white-space:nowrap}
   .remind{margin-top:8px;padding:9px 12px;border-radius:9px;background:#fff4f2;border:1px solid #f9c9c3;font-size:.875rem;color:#5b2a24}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -188,7 +195,7 @@
     <ol>
       <li><b>Eintragen bis spätestens <span class="dl"></span>!</b><span>In den Weihnachtsferien übertrage ich alle Adressen gesammelt in nuLiga. Wer später kommt, muss warten.</span></li>
       <li><b>In nuLiga erst ab Januar 2027 registrieren!</b><span>Vorher ist deine Adresse dort noch nicht eingetragen, und die Registrierung klappt nicht.</span></li>
-      <li><b>Du findest deinen Namen nicht?</b><span>Dann ist deine Mailadresse schon hinterlegt – du musst nichts tun. Oder du bist noch nicht beim BKB angemeldet – dann sprich bitte den Verein an.</span></li>
+      <li><b>Du findest deinen Namen nicht?</b><span>Dann bist du noch nicht beim BKB angemeldet – sprich bitte den Verein an. Ist deine Mailadresse schon hinterlegt, zeigt dir die Seite das nach der Auswahl deines Namens an.</span></li>
     </ol>
   </section>
 </header>
@@ -210,9 +217,19 @@
         <button type="button" class="link" id="change">ändern</button>
       </div>
       <p class="hint" id="qHint">Tippe mindestens 2 Buchstaben vom Vor- oder Nachnamen. Bei Kindern bitte den Namen des Kindes suchen.</p>
-      <p class="remind" id="qRemind"><b>Name nicht gefunden?</b> Dann ist deine Mailadresse schon hinterlegt (du musst nichts tun) – oder du bist noch nicht beim BKB angemeldet (bitte den Verein ansprechen).</p>
+      <p class="remind" id="qRemind"><b>Name nicht gefunden?</b> Dann bist du noch nicht beim BKB angemeldet – bitte sprich den Verein an.</p>
       <p class="msg" id="qMsg" role="alert"></p>
+      <div class="hasmail" id="hasMail" hidden>
+        <div class="hm-icon" aria-hidden="true">✓</div>
+        <div>
+          <b>Für dich ist bereits eine Mailadresse hinterlegt.</b>
+          <p>Du musst hier nichts mehr tun. Ab Januar 2027 kannst du dich direkt in nuLiga registrieren – mit der Adresse, die du dem Verein schon gegeben hast. Wie das geht, siehst du unten in der Anleitung.</p>
+          <button type="button" class="link" id="newAnyway">Meine Adresse hat sich geändert – neue Adresse eintragen</button>
+        </div>
+      </div>
     </div>
+
+    <div id="rest">
 
     <div class="field">
       <label class="step" for="mail"><span class="num">2</span>E-Mail-Adresse eingeben</label>
@@ -232,6 +249,7 @@
     <p class="msg" id="okMsg" role="alert" style="margin-top:-16px;margin-bottom:16px"></p>
 
     <button class="primary" id="send" type="submit">Absenden</button>
+    </div>
   </form>
 </main>
 
@@ -351,8 +369,8 @@ const GOOGLE_FORM_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSdEgmZ3q7ScXx
 /* Eintragen bis spätestens (wird oben auf der Seite angezeigt) */
 const DEADLINE = "Mittwoch, 23. Dezember 2026";
 
-/* Mitgliederliste: [Nachname, Vorname] */
-const MEMBERS = [["Alexandrow", "Sebastian"], ["Bail", "Jonas"], ["Bail", "Liana"], ["Benedikt", "Carlos"], ["Burbach", "Wolfgang"], ["Dierßen", "Leon"], ["Dietz", "Linus"], ["Dietz", "Moritz"], ["Dietz", "Niklas"], ["Dikran", "Krikkorian"], ["Eberlein-Braun", "Katharina"], ["Elflein", "Finn"], ["Elflein", "Frieda"], ["Elflein", "Otelo"], ["Endres", "Richard"], ["Escobar Wilbert", "Nuria"], ["Escobar Wilbert", "Oscar"], ["Fried", "Max"], ["Giersig", "Helen"], ["Giersig", "Nico"], ["Goldes", "Lena"], ["Himaj", "Lion"], ["Hofmann", "Helmut"], ["Hoossini", "Zahra"], ["Huang", "Aria"], ["Huang", "Felicia"], ["Huang", "Jie"], ["Jacob", "Oliver"], ["Jakubec", "Julia"], ["Kirschal", "Milla"], ["Knauer", "Kate"], ["Koch", "Jakob"], ["Koch", "Philipp"], ["Kraus", "Achim"], ["Kraus", "Axl"], ["Kreutzfeld", "Alexandra"], ["Krikava", "Johanna"], ["Kröner", "Keno"], ["Kropf", "Carl"], ["Kropf", "Curt"], ["Laadi-Ziati", "Salma"], ["Laadj Ziati", "Yusra"], ["Lang", "Dr. Dieter"], ["Loch", "Jonas"], ["Lohbreier", "Ben"], ["Lohbreier", "Prof.Dr.Jan"], ["Lunz", "Lucy"], ["Malungo", "Kiesse"], ["Maslah Abdi", "Adam"], ["Medelnik", "Dr. Jürgen"], ["Mohamed Ali Adaawe", "Abdirahman"], ["Nassar", "Karim"], ["Nelson", "Aleena"], ["Oeckl", "Maximilian"], ["Pagan", "Alexander David"], ["Pagan", "Daniel"], ["Pagan", "Lukas"], ["Pryimak", "Kira"], ["Reinwand", "Katrin"], ["Rusticeanu", "Dr. Monica Alexandrina"], ["Schmeiser", "Udo"], ["Schmidt", "Daniel"], ["Schmidtlein", "Tino"], ["Schönau", "Dr. Kristin"], ["Schönau", "Emilia"], ["Schorr", "Hubert"], ["Schröter", "Ina"], ["Schürmann", "Emil"], ["Schürmann", "Lars"], ["Schürmann", "Sebastian"], ["Schwarz", "Celina"], ["Schwarzmann", "Lea"], ["Siegert", "Alexander"], ["Vollmayer", "Markus"], ["Wojciechowski", "Franciszek"], ["Zahariev", "Aleksandar"]];
+/* Mitgliederliste: [Nachname, Vorname, 1 = Mailadresse schon hinterlegt] */
+const MEMBERS = [["Abramovic", "Igor", 1], ["Alexandrow", "Sebastian"], ["Bail", "Jonas"], ["Bail", "Liana"], ["Benedikt", "Carlos"], ["Burbach", "Wolfgang"], ["De Sario", "Andreas", 1], ["Dierßen", "Leon"], ["Dietz", "Linus"], ["Dietz", "Michael", 1], ["Dietz", "Moritz"], ["Dietz", "Niklas"], ["Dikran", "Krikkorian"], ["Eberlein-Braun", "Katharina"], ["Elflein", "Finn"], ["Elflein", "Frieda"], ["Elflein", "Otelo"], ["Endres", "Richard"], ["Escobar Wilbert", "Nuria"], ["Escobar Wilbert", "Oscar"], ["Fischer", "Semra", 1], ["Fried", "Max"], ["Giersig", "Helen"], ["Giersig", "Nico"], ["Gießler", "Christian", 1], ["Goldes", "Lena"], ["Graser", "Michael", 1], ["Himaj", "Lion"], ["Hofmann", "Helmut"], ["Hoossini", "Mohadesa", 1], ["Hoossini", "Zahra"], ["Huang", "Aria"], ["Huang", "Felicia"], ["Huang", "Jie"], ["Huber", "Martin", 1], ["Jacob", "Oliver"], ["Jakubec", "Julia"], ["Jakubec", "Thomas", 1], ["Kirschal", "Jörg", 1], ["Kirschal", "Milla"], ["Knauer", "Kate"], ["Koch", "Jakob"], ["Koch", "Philipp"], ["Kraus", "Achim"], ["Kraus", "Axl"], ["Kreutzfeld", "Alexandra"], ["Krikava", "Johanna"], ["Kröner", "Keno"], ["Kröner", "Markus", 1], ["Kropf", "Carl"], ["Kropf", "Curt"], ["Laadi-Ziati", "Salma"], ["Laadj Ziati", "Yusra"], ["Lang", "Dr. Dieter"], ["Lang", "Wolfgang", 1], ["Loch", "Jonas"], ["Lohbreier", "Ben"], ["Lohbreier", "Prof.Dr.Jan"], ["Lunz", "Lucy"], ["Malungo", "Kiesse"], ["Maslah Abdi", "Adam"], ["Medelnik", "Dr. Jürgen"], ["Mohamed Ali Adaawe", "Abdirahman"], ["Nassar", "Karim"], ["Nelson", "Aleena"], ["Oeckl", "Maximilian"], ["Pagan", "Alexander David"], ["Pagan", "Daniel"], ["Pagan", "Lukas"], ["Pfohlmann", "Berthold", 1], ["Pryimak", "Kira"], ["Reinwand", "Katrin"], ["Rusticeanu", "Dr. Monica Alexandrina"], ["Sadlauskas", "Werner", 1], ["Scheele", "Dr. Stephan", 1], ["Schmeiser", "Udo"], ["Schmidt", "Daniel"], ["Schmidtlein", "Tino"], ["Schmuck", "Anna", 1], ["Schönau", "Dr. Kristin"], ["Schönau", "Emilia"], ["Schorr", "Hubert"], ["Schröter", "Ina"], ["Schürmann", "Emil"], ["Schürmann", "Lars"], ["Schürmann", "Sebastian"], ["Schwarz", "Celina"], ["Schwarzmann", "Lea"], ["Siegert", "Alexander"], ["Stenschke", "Joshua", 1], ["Stiasny", "Wolfram", 1], ["Vogel", "Danny Ralph", 1], ["Vogel", "Lena", 1], ["Vollmayer", "Markus"], ["Wojciechowski", "Franciszek"], ["Zahariev", "Aleksandar"]];
 
 document.querySelectorAll(".dl").forEach(e => e.textContent = DEADLINE);
 
@@ -373,10 +391,10 @@ if (!ACTION) document.getElementById("notice").style.display = "block";
 /* ---------- Suche ---------- */
 const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
 const foldOe = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-const people = MEMBERS.map(([nn, vn]) => {
+const people = MEMBERS.map(([nn, vn, has]) => {
   const full = vn + " " + nn;
   const words = new Set([...fold(full).split(/[\s.\-]+/), ...foldOe(full).split(/[\s.\-]+/)].filter(Boolean));
-  return { id: nn + ", " + vn, label: full, nn, vn, words: [...words] };
+  return { id: nn + ", " + vn, label: full, nn, vn, has: !!has, words: [...words] };
 }).sort((a, b) => a.id.localeCompare(b.id, "de"));
 
 const $ = id => document.getElementById(id);
@@ -404,10 +422,10 @@ function search(){
   if (raw.replace(/\s/g,"").length < 2) { close(); return; }
   hits = people.filter(p => tokens.every(t => p.words.some(w => w.startsWith(t)))).slice(0, 6);
   if (!hits.length) {
-    list.innerHTML = '<li class="empty"><b>Kein Treffer.</b> Prüfe die Schreibweise oder versuche nur den Vor- bzw. Nachnamen.<br><br>Findest du dich trotzdem nicht, ist entweder <b>deine Mailadresse schon hinterlegt</b> (du musst nichts tun) oder du bist <b>noch nicht beim BKB angemeldet</b> (bitte den Verein ansprechen).</li>';
+    list.innerHTML = '<li class="empty"><b>Kein Treffer.</b> Prüfe die Schreibweise oder versuche nur den Vor- bzw. Nachnamen.<br><br>Findest du dich trotzdem nicht, bist du <b>noch nicht beim BKB angemeldet</b>. Bitte sprich den Verein an.</li>';
   } else {
     list.innerHTML = hits.map((p, i) =>
-      `<li role="option" id="opt${i}" data-i="${i}" aria-selected="false">${highlight(p.label, tokens)}</li>`).join("");
+      `<li role="option" id="opt${i}" data-i="${i}" aria-selected="false">${highlight(p.label, tokens)}${p.has ? '<span class="tag">Adresse hinterlegt</span>' : ""}</li>`).join("");
   }
   list.classList.add("open"); q.setAttribute("aria-expanded","true");
 }
@@ -421,10 +439,13 @@ function choose(p){
   $("chosenName").textContent = p.label;
   $("searchWrap").style.display = "none"; $("qHint").style.display = "none"; $("qRemind").style.display = "none";
   $("chosen").classList.add("show"); $("qMsg").textContent = "";
-  $("mail").focus();
+  $("hasMail").hidden = !p.has; $("rest").hidden = p.has;
+  if (p.has) { setPerson(p.vn, p.nn, "deine hinterlegte Adresse"); $("newAnyway").focus(); }
+  else $("mail").focus();
 }
+$("newAnyway").onclick = () => { $("hasMail").hidden = true; $("rest").hidden = false; $("mail").focus(); };
 $("change").onclick = () => {
-  chosen = null; $("chosen").classList.remove("show");
+  chosen = null; $("chosen").classList.remove("show"); $("hasMail").hidden = true; $("rest").hidden = false;
   $("searchWrap").style.display = ""; $("qHint").style.display = ""; $("qRemind").style.display = "";
   q.value = ""; q.focus();
 };
