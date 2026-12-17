@@ -96,7 +96,7 @@
   .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#cfcbc1;display:block}
   .url{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:7px;padding:4px 10px;font-size:.78rem;color:#475467;
        white-space:nowrap;overflow:hidden}
-  .viewport{position:relative;height:300px;overflow:hidden;font-size:12px;background:#fff}
+  .viewport{position:relative;height:340px;overflow:hidden;font-size:12px;background:#fff}
   .scene{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;pointer-events:none}
   .scene.on{opacity:1;transform:none}
   .s-top{display:flex;align-items:center;gap:4px;padding:5px 10px;background:#333;color:#ddd;white-space:nowrap;overflow:hidden}
@@ -114,16 +114,29 @@
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.tiles b{height:70px;border-radius:8px;background:#f3f1ec}
   .s-pad{padding:16px 16px}
   .s-pad h3{font-size:14px;margin:0 0 6px}
-  .loginbox{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:290px;display:flex;flex-direction:column;gap:8px}
-  .loginbox label,.form3 label{display:flex;flex-direction:column;gap:3px;color:#475467;font-size:11px}
+  .s-menu.blank{height:16px;margin:0;border-radius:0}
+  .vss{display:grid;grid-template-columns:78px minmax(0,1fr) 112px;gap:8px;padding:12px 8px}
+  .vnav{display:flex;flex-direction:column;gap:6px;color:#2389c9;font-size:10.5px;overflow-wrap:anywhere;line-height:1.25}
+  .vmain h3{font-size:12px;margin:0 0 4px;line-height:1.25}
+  .loginbox{border:1px solid #ccc;padding:4px 8px 8px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:11px}
+  .loginbox legend{font-weight:700;padding:0 3px}
+  .btn2{align-self:flex-start;border:1px solid #999;background:#efefef;border-radius:3px;padding:2px 9px}
+  .lk{color:#2389c9;overflow-wrap:anywhere}
+  .loginbox{min-width:0}
+  .hot{color:var(--ink)!important}.lk.pill2{text-decoration:underline}
+  .nid{padding-top:10px}
+  .nidlogo{text-align:center;font-size:22px;color:#333;margin-bottom:4px}.nidlogo span{color:#2389c9}
+  .nid h3{font-size:13px;font-weight:500;margin:0 0 6px}
+  .btn3{justify-self:end;background:#2a7fb8;color:#fff;border-radius:4px;padding:5px 12px}
+  .loginbox label,.form3 label{display:flex;flex-direction:column;gap:2px;color:#344054;font-size:11px;font-weight:600}
   .inp{display:block;height:26px;border:1px solid #d0d5dd;border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden}
   .inp.focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(47,111,219,.18)}
   .inp em{color:#98a2b3}
   .btn{align-self:flex-start;background:#1f3a5f;color:#fff;border-radius:6px;padding:5px 14px;font-weight:600}
   .links{display:flex;justify-content:space-between;gap:10px;color:#2f6fdb;text-decoration:underline}
   .pill2{border-radius:4px;padding:0 2px}
-  .form3{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;max-width:420px}
-  .form3 .btn{grid-column:1/-1}
+  .form3{display:grid;grid-template-columns:1fr;gap:5px;max-width:360px;margin:0 auto}
+  .form3 .inp{height:22px;padding:3px 8px}
   .hot{background:rgba(245,184,0,.35)!important;outline:2px solid var(--accent);border-radius:5px;transition:background .2s}
   .mail{padding:16px;display:flex;flex-direction:column;gap:10px}
   .mail>i{display:block;height:34px;border-radius:8px;background:#f3f1ec}
@@ -150,9 +163,17 @@
   .mydata dt{color:var(--muted)}.mydata dd{margin:0;font-weight:600;word-break:break-all}
   .golinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
   @media (prefers-reduced-motion: reduce){.scene,.cursor,.mailrow{transition:none}.ripple.go{animation:none}}
-  .deadline{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;
-            background:#fff8db;border:1px solid #f5d76e;color:#5c4400;font-size:.925rem}
-  .deadline svg{flex:none;margin-top:1px;color:#b38600}
+  .important{margin-top:18px;border:2.5px solid #d92d20;background:#fff4f2;border-radius:14px;padding:14px 16px 6px}
+  .important h2{margin:0 0 8px;font-size:1.15rem;color:#b42318;letter-spacing:.01em}
+  .important ol{margin:0;padding:0;list-style:none;counter-reset:imp}
+  .important li{counter-increment:imp;position:relative;padding:10px 0 10px 40px;border-top:1px solid #f9c9c3}
+  .important li:first-child{border-top:none}
+  .important li::before{content:counter(imp);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;
+                        background:#d92d20;color:#fff;font-weight:800;display:grid;place-items:center}
+  .important li b{display:block;font-size:1.05rem;color:#1d2433;line-height:1.3}
+  .important li span{display:block;font-size:.9rem;color:#5b2a24;margin-top:2px}
+  .important .dl{display:inline;font-size:inherit;color:#b42318;margin:0;text-decoration:underline;text-decoration-thickness:2px}
+  .remind{margin-top:8px;padding:9px 12px;border-radius:9px;background:#fff4f2;border:1px solid #f9c9c3;font-size:.875rem;color:#5b2a24}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -162,10 +183,14 @@
   <div class="club"><div class="badge" aria-hidden="true"><span></span></div>Post SV Bamberg e.V.</div>
   <h1>E-Mail-Adresse hinterlegen</h1>
   <p class="lead">Damit du dich (oder dein Kind) im Verbandsregister nuLiga des BKB registrieren und dort selbst für Lehrgänge, Ausbildungen und Veranstaltungen anmelden kannst, muss der Verein eine E-Mail-Adresse hinterlegen. Trag sie hier ein, das dauert nur eine Minute.</p>
-  <div class="deadline">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-    <div><b>Bitte bis spätestens <span id="dl"></span> eintragen.</b> In den Weihnachtsferien übertrage ich alle Adressen gesammelt in nuLiga. Wer bis dahin fehlt, kann sich erst später registrieren.</div>
-  </div>
+  <section class="important" aria-labelledby="impT">
+    <h2 id="impT">⚠ Wichtig – bitte lesen</h2>
+    <ol>
+      <li><b>Eintragen bis spätestens <span class="dl"></span>!</b><span>In den Weihnachtsferien übertrage ich alle Adressen gesammelt in nuLiga. Wer später kommt, muss warten.</span></li>
+      <li><b>In nuLiga erst ab Januar 2027 registrieren!</b><span>Vorher ist deine Adresse dort noch nicht eingetragen, und die Registrierung klappt nicht.</span></li>
+      <li><b>Du findest deinen Namen nicht?</b><span>Dann ist deine Mailadresse schon hinterlegt – du musst nichts tun. Oder du bist noch nicht beim BKB angemeldet – dann sprich bitte den Verein an.</span></li>
+    </ol>
+  </section>
 </header>
 
 <div class="notice" id="notice">Diese Seite ist noch nicht mit dem Google-Formular verbunden. Eingaben werden im Moment <b>nicht</b> gespeichert.</div>
@@ -185,6 +210,7 @@
         <button type="button" class="link" id="change">ändern</button>
       </div>
       <p class="hint" id="qHint">Tippe mindestens 2 Buchstaben vom Vor- oder Nachnamen. Bei Kindern bitte den Namen des Kindes suchen.</p>
+      <p class="remind" id="qRemind"><b>Name nicht gefunden?</b> Dann ist deine Mailadresse schon hinterlegt (du musst nichts tun) – oder du bist noch nicht beim BKB angemeldet (bitte den Verein ansprechen).</p>
       <p class="msg" id="qMsg" role="alert"></p>
     </div>
 
@@ -213,7 +239,7 @@
   <div class="gHead">
     <div>
       <h2 id="gTitle">So geht es danach weiter</h2>
-      <p class="lead small" id="gLead">Nach den Weihnachtsferien, wenn deine Adresse in nuLiga eingetragen ist, registrierst du dich auf der Homepage des BKB, so wie hier gezeigt.</p>
+      <p class="lead small" id="gLead"><b>Erst ab Januar 2027:</b> Dann ist deine Adresse in nuLiga eingetragen, und du registrierst dich auf der Homepage des BKB, so wie hier gezeigt.</p>
     </div>
     <button type="button" class="ghost" id="gToggle" aria-expanded="false" aria-controls="gBody">Anleitung ansehen</button>
   </div>
@@ -235,29 +261,35 @@
 
         <!-- Szene 2: Vereinsservicesystem -->
         <div class="scene" data-s="1">
-          <div class="s-pad">
-            <h3>Willkommen im Vereinsservicesystem des BKB e.V.</h3>
-            <div class="s-body tight"><i style="width:90%"></i><i style="width:70%"></i></div>
-            <div class="loginbox">
-              <label>User<span class="inp" id="t-user"></span></label>
-              <label>Passwort<span class="inp" id="t-pw"></span></label>
-              <span class="btn" id="t-anmelden">Anmelden</span>
-              <div class="links"><span>Passwort vergessen?</span><span class="pill2" id="t-neu">Neuregistrierung...</span></div>
+          <div class="s-head"><b>Bayerischer Karate Bund e.&nbsp;V.</b></div>
+          <div class="s-menu blank"></div>
+          <div class="vss">
+            <div class="vnav"><span>Startseite / Login</span><span>Vereinssuche</span><span>Veranstaltungs&shy;kalender</span><span>Website des BKB</span></div>
+            <div class="vmain">
+              <h3>Willkommen im Vereins&shy;service&shy;system des BKB e.V.</h3>
+              <div class="s-body tight"><i style="width:95%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:60%"></i></div>
             </div>
+            <fieldset class="loginbox"><legend>Login</legend>
+              <label>Benutzer<span class="inp" id="t-user"></span></label>
+              <span class="btn2" id="t-anmelden">Login</span>
+              <span class="lk">Passwort vergessen?</span>
+              <span class="lk pill2" id="t-neu">Neuregistrierung...</span>
+            </fieldset>
           </div>
         </div>
 
         <!-- Szene 3: Registrierung -->
         <div class="scene" data-s="2">
-          <div class="s-pad">
-            <h3>Neuregistrierung</h3>
+          <div class="s-pad nid">
+            <div class="nidlogo"><span>nu</span>Liga ID</div>
+            <h3>Neuregistrierung eines Zugangs</h3>
             <div class="form3">
               <label>Vorname<span class="inp" id="f-vn"></span></label>
               <label>Nachname<span class="inp" id="f-nn"></span></label>
               <label>Geburtsdatum [TT.MM.JJJJ]<span class="inp" id="f-gd"></span></label>
               <label>E-Mail (Benutzername)<span class="inp" id="f-em"></span></label>
               <label>Verein (Name oder Nr)<span class="inp" id="f-ve"></span></label>
-              <span class="btn" id="f-reg">Registrieren</span>
+              <span class="btn3" id="f-reg">Registrieren</span>
             </div>
           </div>
         </div>
@@ -267,7 +299,7 @@
           <div class="mail">
             <div class="mailrow" id="m-row">
               <span class="env"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <div><b>Vereinsservicesystem BKB</b><small>Deine Zugangsdaten</small></div>
+              <div><b>nuLiga ID</b><small>Deine Registrierung – bitte bestätigen</small></div>
               <span class="new">neu</span>
             </div>
             <i></i><i></i><i></i>
@@ -301,7 +333,7 @@
       <a class="ghost" href="https://www.karate-bayern.de" target="_blank" rel="noopener">karate-bayern.de öffnen</a>
       <a class="ghost" href="https://karatede-id.liga.nu/oauth2/registration" target="_blank" rel="noopener">Direkt zur Neuregistrierung</a>
     </div>
-    <p class="hint">Die Registrierung klappt erst, wenn der Verein deine Adresse eingetragen hat. Bekommst du eine Fehlermeldung, stimmen meist Name, Geburtsdatum oder E-Mail nicht genau mit den Vereinsdaten überein.</p>
+    <p class="hint"><b>Bitte erst ab Januar 2027 registrieren.</b> Die Registrierung klappt erst, wenn der Verein deine Adresse eingetragen hat. Bekommst du eine Fehlermeldung, stimmen meist Name, Geburtsdatum oder E-Mail nicht genau mit den Vereinsdaten überein.</p>
   </div>
 </section>
 
@@ -322,7 +354,7 @@ const DEADLINE = "Mittwoch, 23. Dezember 2026";
 /* Mitgliederliste: [Nachname, Vorname] */
 const MEMBERS = [["Alexandrow", "Sebastian"], ["Bail", "Jonas"], ["Bail", "Liana"], ["Benedikt", "Carlos"], ["Burbach", "Wolfgang"], ["Dierßen", "Leon"], ["Dietz", "Linus"], ["Dietz", "Moritz"], ["Dietz", "Niklas"], ["Dikran", "Krikkorian"], ["Eberlein-Braun", "Katharina"], ["Elflein", "Finn"], ["Elflein", "Frieda"], ["Elflein", "Otelo"], ["Endres", "Richard"], ["Escobar Wilbert", "Nuria"], ["Escobar Wilbert", "Oscar"], ["Fried", "Max"], ["Giersig", "Helen"], ["Giersig", "Nico"], ["Goldes", "Lena"], ["Himaj", "Lion"], ["Hofmann", "Helmut"], ["Hoossini", "Zahra"], ["Huang", "Aria"], ["Huang", "Felicia"], ["Huang", "Jie"], ["Jacob", "Oliver"], ["Jakubec", "Julia"], ["Kirschal", "Milla"], ["Knauer", "Kate"], ["Koch", "Jakob"], ["Koch", "Philipp"], ["Kraus", "Achim"], ["Kraus", "Axl"], ["Kreutzfeld", "Alexandra"], ["Krikava", "Johanna"], ["Kröner", "Keno"], ["Kropf", "Carl"], ["Kropf", "Curt"], ["Laadi-Ziati", "Salma"], ["Laadj Ziati", "Yusra"], ["Lang", "Dr. Dieter"], ["Loch", "Jonas"], ["Lohbreier", "Ben"], ["Lohbreier", "Prof.Dr.Jan"], ["Lunz", "Lucy"], ["Malungo", "Kiesse"], ["Maslah Abdi", "Adam"], ["Medelnik", "Dr. Jürgen"], ["Mohamed Ali Adaawe", "Abdirahman"], ["Nassar", "Karim"], ["Nelson", "Aleena"], ["Oeckl", "Maximilian"], ["Pagan", "Alexander David"], ["Pagan", "Daniel"], ["Pagan", "Lukas"], ["Pryimak", "Kira"], ["Reinwand", "Katrin"], ["Rusticeanu", "Dr. Monica Alexandrina"], ["Schmeiser", "Udo"], ["Schmidt", "Daniel"], ["Schmidtlein", "Tino"], ["Schönau", "Dr. Kristin"], ["Schönau", "Emilia"], ["Schorr", "Hubert"], ["Schröter", "Ina"], ["Schürmann", "Emil"], ["Schürmann", "Lars"], ["Schürmann", "Sebastian"], ["Schwarz", "Celina"], ["Schwarzmann", "Lea"], ["Siegert", "Alexander"], ["Vollmayer", "Markus"], ["Wojciechowski", "Franciszek"], ["Zahariev", "Aleksandar"]];
 
-document.getElementById("dl").textContent = DEADLINE;
+document.querySelectorAll(".dl").forEach(e => e.textContent = DEADLINE);
 
 /* ---------- Formular-Verbindung ---------- */
 let ACTION = null, E_NAME = null, E_MAIL = null;
@@ -372,7 +404,7 @@ function search(){
   if (raw.replace(/\s/g,"").length < 2) { close(); return; }
   hits = people.filter(p => tokens.every(t => p.words.some(w => w.startsWith(t)))).slice(0, 6);
   if (!hits.length) {
-    list.innerHTML = '<li class="empty">Kein Treffer. Prüfe die Schreibweise oder versuche nur den Vor- bzw. Nachnamen. Wenn du schon eine Adresse beim Verein hinterlegt hast, steht dein Name hier nicht.</li>';
+    list.innerHTML = '<li class="empty"><b>Kein Treffer.</b> Prüfe die Schreibweise oder versuche nur den Vor- bzw. Nachnamen.<br><br>Findest du dich trotzdem nicht, ist entweder <b>deine Mailadresse schon hinterlegt</b> (du musst nichts tun) oder du bist <b>noch nicht beim BKB angemeldet</b> (bitte den Verein ansprechen).</li>';
   } else {
     list.innerHTML = hits.map((p, i) =>
       `<li role="option" id="opt${i}" data-i="${i}" aria-selected="false">${highlight(p.label, tokens)}</li>`).join("");
@@ -387,13 +419,13 @@ function mark(i){
 function choose(p){
   chosen = p; close();
   $("chosenName").textContent = p.label;
-  $("searchWrap").style.display = "none"; $("qHint").style.display = "none";
+  $("searchWrap").style.display = "none"; $("qHint").style.display = "none"; $("qRemind").style.display = "none";
   $("chosen").classList.add("show"); $("qMsg").textContent = "";
   $("mail").focus();
 }
 $("change").onclick = () => {
   chosen = null; $("chosen").classList.remove("show");
-  $("searchWrap").style.display = ""; $("qHint").style.display = "";
+  $("searchWrap").style.display = ""; $("qHint").style.display = ""; $("qRemind").style.display = "";
   q.value = ""; q.focus();
 };
 q.addEventListener("input", search);
@@ -442,11 +474,11 @@ function finish(demo){
     <div class="done">
       <div class="big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>Danke, ${esc(chosen.label)}!</h2>
-      <p>${demo ? "Testmodus: Es wurde nichts gespeichert." : "Deine Adresse ist angekommen. Sie wird in den Weihnachtsferien in nuLiga eingetragen. Danach kannst du dich registrieren, wie unten gezeigt."}</p>
+      <p>${demo ? "Testmodus: Es wurde nichts gespeichert." : "Deine Adresse ist angekommen. Sie wird in den Weihnachtsferien in nuLiga eingetragen. Registriere dich bitte erst ab Januar 2027, wie unten gezeigt."}</p>
       <button class="primary" onclick="location.reload()">Weitere Person eintragen</button>
     </div>`;
   setPerson(chosen.vn, chosen.nn, LAST_MAIL);
-  $("gLead").textContent = "Nach den Weihnachtsferien, wenn deine Adresse in nuLiga eingetragen ist, registrierst du dich so auf der Homepage des BKB:";
+  $("gLead").textContent = "Erst ab Januar 2027 – dann ist deine Adresse in nuLiga eingetragen – registrierst du dich so auf der Homepage des BKB:";
   openGuide();
   setTimeout(() => $("guide").scrollIntoView({behavior:"smooth", block:"start"}), 150);
 }
@@ -466,10 +498,10 @@ const vp = $("vp"), cur = $("cur"), rip = $("rip");
 const scenes = [...vp.querySelectorAll(".scene")];
 const STEPS = [
   { s:0, url:"karate-bayern.de", cap:"Öffne <b>karate-bayern.de</b> und klicke ganz oben in der dunklen Leiste auf <b>„Login“</b>." },
-  { s:1, url:"bkb-karate.liga.nu", cap:"Du landest im Vereinsservicesystem des BKB. Klicke im Login-Kasten auf <b>„Neuregistrierung...“</b>." },
-  { s:2, url:"karatede-id.liga.nu/oauth2/registration", cap:"Trag Vorname, Nachname, Geburtsdatum, deine E-Mail-Adresse und als Verein <b>10109</b> ein. Dann auf <b>„Registrieren“</b> klicken." },
-  { s:3, url:"Dein E-Mail-Postfach", cap:"Deine Zugangsdaten kommen per E-Mail. Schau auch im Spam-Ordner nach." },
-  { s:1, url:"bkb-karate.liga.nu", cap:"Fertig! Ab jetzt meldest du dich mit deiner <b>E-Mail-Adresse als User</b> und deinem Passwort an." }
+  { s:1, url:"bkb-karate.liga.nu", cap:"Du landest im Vereinsservicesystem des BKB. Klicke rechts im Login-Kasten auf <b>„Neuregistrierung...“</b>." },
+  { s:2, url:"karatede-id.liga.nu/oauth2/registration", cap:"Trag <b>Vorname, Nachname, Geburtsdatum, deine E-Mail-Adresse</b> und als Verein <b>10109</b> ein. Dann auf <b>„Registrieren“</b> klicken." },
+  { s:3, url:"Dein E-Mail-Postfach", cap:"Du bekommst eine E-Mail. <b>Folge den Anweisungen darin.</b> Schau notfalls auch im Spam-Ordner nach." },
+  { s:1, url:"bkb-karate.liga.nu", cap:"Fertig! Ab jetzt meldest du dich mit deiner <b>E-Mail-Adresse als Benutzer</b> an." }
 ];
 let step = 0, playing = true, token = 0, opened = false;
 
@@ -508,7 +540,7 @@ async function run(i){
   try {
     if (i === 0) { cur.style.transform = "translate(160px,220px)"; await sleep(700); guard(t);
       await moveTo($("t-login"), t); await click($("t-login"), t); }
-    if (i === 1) { cur.style.transform = "translate(140px,90px)"; await sleep(600); guard(t);
+    if (i === 1) { cur.style.transform = "translate(200px,250px)"; await sleep(600); guard(t);
       await moveTo($("t-neu"), t); await click($("t-neu"), t); }
     if (i === 2) { cur.style.transform = "translate(330px,260px)"; await sleep(300); guard(t);
       await type($("f-vn"), P.vn, t); await type($("f-nn"), P.nn, t);
@@ -518,8 +550,8 @@ async function run(i){
     if (i === 3) { cur.style.transform = "translate(330px,250px)"; await sleep(500); guard(t);
       $("m-row").classList.add("in"); await sleep(700); guard(t);
       await moveTo($("m-row"), t); await click($("m-row"), t); }
-    if (i === 4) { cur.style.transform = "translate(250px,40px)"; await sleep(300); guard(t);
-      await type($("t-user"), P.em, t); await type($("t-pw"), "••••••••", t);
+    if (i === 4) { cur.style.transform = "translate(200px,250px)"; await sleep(300); guard(t);
+      await type($("t-user"), P.em, t);
       await moveTo($("t-anmelden"), t); await click($("t-anmelden"), t); }
     await sleep(2200); guard(t);
     if (playing) run((i + 1) % STEPS.length);
