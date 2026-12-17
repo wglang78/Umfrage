@@ -180,6 +180,8 @@
   .hasmail p{margin:4px 0 6px;font-size:.925rem;color:#1d2433}
   .hasmail .link{padding:0;text-align:left;font-size:.875rem}
   .list li .tag{margin-left:8px;font-size:.75rem;padding:1px 7px;border-radius:10px;background:#effaf4;color:#1f7a4d;white-space:nowrap}
+  .warnbox{margin-top:8px;padding:10px 12px;border-radius:9px;background:#fff8db;border:1.5px solid #e0b100;font-size:.875rem;color:#4a3800}
+  .warnbox b{color:#7a4a00}
   .remind{margin-top:8px;padding:9px 12px;border-radius:9px;background:#fff4f2;border:1px solid #f9c9c3;font-size:.875rem;color:#5b2a24}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -196,6 +198,7 @@
       <li><b>Eintragen bis spätestens <span class="dl"></span>!</b><span>In den Weihnachtsferien übertrage ich alle Adressen gesammelt in nuLiga. Wer später kommt, muss warten.</span></li>
       <li><b>In nuLiga erst ab Januar 2027 registrieren!</b><span>Vorher ist deine Adresse dort noch nicht eingetragen, und die Registrierung klappt nicht.</span></li>
       <li><b>Du findest deinen Namen nicht?</b><span>Dann bist du noch nicht beim BKB angemeldet – sprich bitte den Verein an. Ist deine Mailadresse schon hinterlegt, zeigt dir die Seite das nach der Auswahl deines Namens an.</span></li>
+      <li><b>Jede Person braucht eine eigene Mailadresse!</b><span>Die Adresse ist in nuLiga der Benutzername und kann nur einmal vergeben werden. Eltern: Wenn ihr eure Adresse schon für euch selbst nutzt oder mehrere Kinder habt, nehmt bitte für jedes Kind eine andere Adresse.</span></li>
     </ol>
   </section>
 </header>
@@ -234,7 +237,7 @@
     <div class="field">
       <label class="step" for="mail"><span class="num">2</span>E-Mail-Adresse eingeben</label>
       <input type="email" id="mail" inputmode="email" autocomplete="email" placeholder="name@beispiel.de">
-      <p class="hint">Diese Adresse wird später dein Benutzername in nuLiga. Bei Kindern bitte die Adresse eines Elternteils. Wichtig: Jede Person braucht eine eigene Adresse, auch Geschwister.</p>
+      <div class="warnbox"><b>⚠ Nur eine Person pro Adresse!</b> Die Adresse wird dein Benutzername in nuLiga. Bei Kindern bitte die Adresse eines Elternteils, <u>aber nur, wenn sie noch niemand anderes nutzt</u>, also weder ein Elternteil für sich selbst noch ein Geschwisterkind.</div>
       <p class="msg" id="mailMsg" role="alert"></p>
     </div>
 
