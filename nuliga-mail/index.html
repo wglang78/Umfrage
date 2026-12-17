@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E-Mail-Adresse hinterlegen – Post SV Bamberg e.V.</title>
+<style>
+  /* ================================================================
+     EINSTELLUNG – nur diese eine Zeile im <script> unten anpassen:
+     const GOOGLE_FORM_LINK = "...";
+     ================================================================ */
+  :root{
+    --bg:#f3f1ec; --card:#ffffff; --ink:#1d2433; --muted:#667085;
+    --line:#e3e0d8; --accent:#f5b800; --accent-ink:#1d2433;
+    --brand:#1f3a5f; --ok:#1f7a4d; --err:#b42318; --focus:#2f6fdb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:32px 16px 48px;
+  }
+  header{width:100%;max-width:520px;margin-bottom:20px}
+  .club{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--brand);letter-spacing:.01em}
+  .badge{width:40px;height:40px;border-radius:10px;background:var(--brand);display:grid;place-items:center;flex:none}
+  .badge span{display:block;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+  h1{font-size:1.65rem;line-height:1.2;margin:22px 0 8px;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:0}
+
+  .card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);
+        border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)}
+  .step{display:flex;gap:10px;align-items:baseline;margin:0 0 8px;font-weight:600}
+  .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;
+       font-size:.8rem;display:inline-grid;place-items:center;transform:translateY(-1px)}
+  .field{margin-bottom:22px}
+  .hint{font-size:.875rem;color:var(--muted);margin:6px 0 0}
+
+  input[type=text],input[type=email]{
+    width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+  input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px rgba(47,111,219,.15)}
+  input.invalid{border-color:var(--err)}
+
+  .search{position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .search input{padding-left:40px}
+  .list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;
+        background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.12);display:none}
+  .list.open{display:block}
+  .list li{padding:10px 12px;border-radius:8px;cursor:pointer}
+  .list li[aria-selected=true],.list li:hover{background:#eef3fc}
+  .list li mark{background:none;color:var(--brand);font-weight:700}
+  .list .empty{cursor:default;color:var(--muted);font-size:.925rem}
+  .list .empty:hover{background:none}
+
+  .chosen{display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;
+          border:1.5px solid var(--ok);background:#effaf4;border-radius:10px}
+  .chosen.show{display:flex}
+  .chosen strong{display:flex;align-items:center;gap:8px}
+  .chosen strong::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .link{background:none;border:none;color:var(--brand);font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;padding:4px}
+
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:.925rem;color:var(--ink);margin:4px 0 22px;cursor:pointer}
+  .check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+
+  .msg{font-size:.875rem;color:var(--err);margin:6px 0 0;min-height:0}
+  button.primary{width:100%;font:inherit;font-weight:650;font-size:1rem;padding:14px;border:none;border-radius:10px;
+                 background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:filter .15s, transform .05s}
+  button.primary:hover{filter:brightness(.96)}
+  button.primary:active{transform:translateY(1px)}
+  button.primary:disabled{opacity:.6;cursor:wait}
+  button:focus-visible,.link:focus-visible{outline:3px solid rgba(47,111,219,.35);outline-offset:2px}
+
+  .done{text-align:center;padding:12px 4px}
+  .done .big{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;background:#effaf4;display:grid;place-items:center}
+  .done h2{margin:0 0 6px;font-size:1.3rem}
+  .done p{color:var(--muted);margin:0 0 18px}
+
+  .notice{width:100%;max-width:520px;background:#fff4e5;border:1px solid #f5c37a;color:#7a4a00;border-radius:12px;
+          padding:12px 14px;font-size:.9rem;margin-bottom:16px;display:none}
+  footer{width:100%;max-width:520px;margin-top:18px;font-size:.8rem;color:var(--muted)}
+  /* ---------- Anleitung / Animation ---------- */
+  .guide{margin-top:16px}
+  .gHead{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .guide h2{font-size:1.15rem;margin:0 0 4px}
+  .lead.small{font-size:.925rem}
+  .ghost{font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:10px;border:1.5px solid var(--brand);
+         background:#fff;color:var(--brand);cursor:pointer;text-decoration:none;display:inline-block}
+  .ghost:hover{background:#eef3fc}
+  #gBody{margin-top:16px}
+  .browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#eceae4;border-bottom:1px solid var(--line)}
+  .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#cfcbc1;display:block}
+  .url{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:7px;padding:4px 10px;font-size:.78rem;color:#475467;
+       white-space:nowrap;overflow:hidden}
+  .viewport{position:relative;height:300px;overflow:hidden;font-size:12px;background:#fff}
+  .scene{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;pointer-events:none}
+  .scene.on{opacity:1;transform:none}
+  .s-top{display:flex;align-items:center;gap:4px;padding:5px 10px;background:#333;color:#ddd;white-space:nowrap;overflow:hidden}
+  .s-top>span{padding:3px 6px;border-radius:5px}
+  .s-top .soc{margin-left:auto;display:flex;gap:7px}.s-top .soc i{width:10px;height:10px;border-radius:50%;background:#bbb;display:block}
+  .pill{color:#fff}
+  .s-head{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 22px;background:linear-gradient(120deg,#dbeefa,#f4f9fd)}
+  .s-head b{font-size:15px;color:#2389c9}
+  .sbox{margin-left:auto;background:#fff;border:1px solid #d5e3ee;border-radius:6px;padding:4px 10px;color:#98a2b3}
+  .s-menu{display:flex;gap:0;margin:0 10px;background:#2b93d1;color:#fff;overflow:hidden;white-space:nowrap;border-radius:3px}
+  .s-menu span{padding:8px 8px}.s-menu .home{background:#f5a623}
+  .s-body{padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+  .s-body i{display:block;height:8px;border-radius:4px;background:#eceae4}
+  .s-body.tight{padding:6px 0 12px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.tiles b{height:70px;border-radius:8px;background:#f3f1ec}
+  .s-pad{padding:16px 16px}
+  .s-pad h3{font-size:14px;margin:0 0 6px}
+  .loginbox{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:290px;display:flex;flex-direction:column;gap:8px}
+  .loginbox label,.form3 label{display:flex;flex-direction:column;gap:3px;color:#475467;font-size:11px}
+  .inp{display:block;height:26px;border:1px solid #d0d5dd;border-radius:6px;padding:5px 8px;font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden}
+  .inp.focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(47,111,219,.18)}
+  .inp em{color:#98a2b3}
+  .btn{align-self:flex-start;background:#1f3a5f;color:#fff;border-radius:6px;padding:5px 14px;font-weight:600}
+  .links{display:flex;justify-content:space-between;gap:10px;color:#2f6fdb;text-decoration:underline}
+  .pill2{border-radius:4px;padding:0 2px}
+  .form3{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;max-width:420px}
+  .form3 .btn{grid-column:1/-1}
+  .hot{background:rgba(245,184,0,.35)!important;outline:2px solid var(--accent);border-radius:5px;transition:background .2s}
+  .mail{padding:16px;display:flex;flex-direction:column;gap:10px}
+  .mail>i{display:block;height:34px;border-radius:8px;background:#f3f1ec}
+  .mailrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffbea;
+           transform:translateY(-14px);opacity:0;transition:all .5s}
+  .mailrow.in{transform:none;opacity:1}
+  .mailrow small{display:block;color:var(--muted)}
+  .env{color:var(--brand)}
+  .new{margin-left:auto;background:var(--accent);border-radius:20px;padding:2px 8px;font-weight:700;font-size:11px}
+  .cursor{position:absolute;left:0;top:0;z-index:4;transition:transform .9s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  .ripple{position:absolute;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(47,111,219,.35);transform:scale(0);opacity:0;pointer-events:none}
+  .ripple.go{animation:rip .5s ease-out}
+  @keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+  .caption{min-height:4.6em;margin:14px 0 8px;font-weight:550}
+  .caption .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:.78rem;margin-right:8px}
+  .controls{display:flex;align-items:center;justify-content:center;gap:10px}
+  .ctl{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;color:var(--ink)}
+  .ctl:hover{background:#f3f1ec}
+  .pdots{display:flex;gap:6px}
+  .pdots button{width:10px;height:10px;border-radius:50%;border:none;background:#d6d3cb;padding:0;cursor:pointer}
+  .pdots button.on{background:var(--brand);width:22px;border-radius:6px}
+  .mydata{margin:18px 0 12px;padding:12px 14px;border-radius:10px;background:#f3f1ec;font-size:.9rem}
+  .mydata dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
+  .mydata dt{color:var(--muted)}.mydata dd{margin:0;font-weight:600;word-break:break-all}
+  .golinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  @media (prefers-reduced-motion: reduce){.scene,.cursor,.mailrow{transition:none}.ripple.go{animation:none}}
+  .deadline{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;
+            background:#fff8db;border:1px solid #f5d76e;color:#5c4400;font-size:.925rem}
+  .deadline svg{flex:none;margin-top:1px;color:#b38600}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="club"><div class="badge" aria-hidden="true"><span></span></div>Post SV Bamberg e.V.</div>
+  <h1>E-Mail-Adresse hinterlegen</h1>
+  <p class="lead">Damit du dich (oder dein Kind) im Verbandsregister nuLiga des BKB registrieren und dort selbst für Lehrgänge, Ausbildungen und Veranstaltungen anmelden kannst, muss der Verein eine E-Mail-Adresse hinterlegen. Trag sie hier ein, das dauert nur eine Minute.</p>
+  <div class="deadline">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <div><b>Bitte bis spätestens <span id="dl"></span> eintragen.</b> In den Weihnachtsferien übertrage ich alle Adressen gesammelt in nuLiga. Wer bis dahin fehlt, kann sich erst später registrieren.</div>
+  </div>
+</header>
+
+<div class="notice" id="notice">Diese Seite ist noch nicht mit dem Google-Formular verbunden. Eingaben werden im Moment <b>nicht</b> gespeichert.</div>
+
+<main class="card" id="card">
+  <form id="f" novalidate autocomplete="off">
+    <div class="field">
+      <label class="step" for="q"><span class="num">1</span>Deinen Namen suchen</label>
+      <div class="search" id="searchWrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" id="q" placeholder="z. B. Müller oder Anna" role="combobox"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="list" spellcheck="false">
+        <ul class="list" id="list" role="listbox"></ul>
+      </div>
+      <div class="chosen" id="chosen">
+        <strong id="chosenName"></strong>
+        <button type="button" class="link" id="change">ändern</button>
+      </div>
+      <p class="hint" id="qHint">Tippe mindestens 2 Buchstaben vom Vor- oder Nachnamen. Bei Kindern bitte den Namen des Kindes suchen.</p>
+      <p class="msg" id="qMsg" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label class="step" for="mail"><span class="num">2</span>E-Mail-Adresse eingeben</label>
+      <input type="email" id="mail" inputmode="email" autocomplete="email" placeholder="name@beispiel.de">
+      <p class="hint">Diese Adresse wird später dein Benutzername in nuLiga. Bei Kindern bitte die Adresse eines Elternteils. Wichtig: Jede Person braucht eine eigene Adresse, auch Geschwister.</p>
+      <p class="msg" id="mailMsg" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label class="step" for="mail2"><span class="num">3</span>E-Mail-Adresse wiederholen</label>
+      <input type="email" id="mail2" inputmode="email" autocomplete="off" placeholder="zur Sicherheit noch einmal">
+      <p class="msg" id="mail2Msg" role="alert"></p>
+    </div>
+
+    <label class="check"><input type="checkbox" id="ok">
+      <span>Ich bin einverstanden, dass der Verein diese Adresse ausschließlich in nuLiga, dem Verbandsregister des BKB, einträgt, damit ich mich dort registrieren und für Lehrgänge, Ausbildungen und Veranstaltungen anmelden kann. Die Adresse wird für nichts anderes verwendet.</span></label>
+    <p class="msg" id="okMsg" role="alert" style="margin-top:-16px;margin-bottom:16px"></p>
+
+    <button class="primary" id="send" type="submit">Absenden</button>
+  </form>
+</main>
+
+<section class="card guide" id="guide" aria-labelledby="gTitle">
+  <div class="gHead">
+    <div>
+      <h2 id="gTitle">So geht es danach weiter</h2>
+      <p class="lead small" id="gLead">Nach den Weihnachtsferien, wenn deine Adresse in nuLiga eingetragen ist, registrierst du dich auf der Homepage des BKB, so wie hier gezeigt.</p>
+    </div>
+    <button type="button" class="ghost" id="gToggle" aria-expanded="false" aria-controls="gBody">Anleitung ansehen</button>
+  </div>
+  <div id="gBody" hidden>
+    <div class="browser" id="browser" aria-hidden="true">
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="urlText"></span></span>
+      </div>
+      <div class="viewport" id="vp">
+
+        <!-- Szene 1: karate-bayern.de -->
+        <div class="scene" data-s="0">
+          <div class="s-top"><span>BKB Shop</span><span>Archiv</span><span class="pill" id="t-login">Login</span><span>Fragen und Antworten</span><span class="soc"><i></i><i></i><i></i></span></div>
+          <div class="s-head"><b>Bayerischer Karate Bund e.&nbsp;V.</b><span class="sbox">Suche …</span></div>
+          <div class="s-menu"><span class="home">Home</span><span>Verband ▾</span><span>Ressorts ▾</span><span>Vereine ▾</span><span>Aktuelles ▾</span><span>Termine ▾</span><span>Service ▾</span><span>Downloads ▾</span></div>
+          <div class="s-body"><i style="width:80%"></i><i style="width:92%"></i><i style="width:64%"></i><div class="tiles"><b></b><b></b><b></b></div></div>
+        </div>
+
+        <!-- Szene 2: Vereinsservicesystem -->
+        <div class="scene" data-s="1">
+          <div class="s-pad">
+            <h3>Willkommen im Vereinsservicesystem des BKB e.V.</h3>
+            <div class="s-body tight"><i style="width:90%"></i><i style="width:70%"></i></div>
+            <div class="loginbox">
+              <label>User<span class="inp" id="t-user"></span></label>
+              <label>Passwort<span class="inp" id="t-pw"></span></label>
+              <span class="btn" id="t-anmelden">Anmelden</span>
+              <div class="links"><span>Passwort vergessen?</span><span class="pill2" id="t-neu">Neuregistrierung...</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Szene 3: Registrierung -->
+        <div class="scene" data-s="2">
+          <div class="s-pad">
+            <h3>Neuregistrierung</h3>
+            <div class="form3">
+              <label>Vorname<span class="inp" id="f-vn"></span></label>
+              <label>Nachname<span class="inp" id="f-nn"></span></label>
+              <label>Geburtsdatum [TT.MM.JJJJ]<span class="inp" id="f-gd"></span></label>
+              <label>E-Mail (Benutzername)<span class="inp" id="f-em"></span></label>
+              <label>Verein (Name oder Nr)<span class="inp" id="f-ve"></span></label>
+              <span class="btn" id="f-reg">Registrieren</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Szene 4: E-Mail -->
+        <div class="scene" data-s="3">
+          <div class="mail">
+            <div class="mailrow" id="m-row">
+              <span class="env"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <div><b>Vereinsservicesystem BKB</b><small>Deine Zugangsdaten</small></div>
+              <span class="new">neu</span>
+            </div>
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <svg class="cursor" id="cur" width="22" height="22" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.6 1.3L16 21l-3 1.4-3.6-8.1L4 19z" fill="#fff" stroke="#1d2433" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="ripple" id="rip"></span>
+      </div>
+    </div>
+
+    <p class="caption" id="cap" aria-live="polite"></p>
+    <div class="controls">
+      <button type="button" class="ctl" id="pPrev" aria-label="Schritt zurück">‹</button>
+      <div class="pdots" id="pDots"></div>
+      <button type="button" class="ctl" id="pPlay" aria-label="Pause">❚❚</button>
+      <button type="button" class="ctl" id="pNext" aria-label="Nächster Schritt">›</button>
+    </div>
+
+    <div class="mydata" id="mydata">
+      <b>Bitte genau so eintragen, wie es beim Verein gespeichert ist:</b>
+      <dl>
+        <dt>Vorname</dt><dd id="d-vn">–</dd>
+        <dt>Nachname</dt><dd id="d-nn">–</dd>
+        <dt>E-Mail</dt><dd id="d-em">–</dd>
+        <dt>Verein</dt><dd>10109 (Post SV Bamberg e.V.)</dd>
+      </dl>
+    </div>
+
+    <div class="golinks">
+      <a class="ghost" href="https://www.karate-bayern.de" target="_blank" rel="noopener">karate-bayern.de öffnen</a>
+      <a class="ghost" href="https://karatede-id.liga.nu/oauth2/registration" target="_blank" rel="noopener">Direkt zur Neuregistrierung</a>
+    </div>
+    <p class="hint">Die Registrierung klappt erst, wenn der Verein deine Adresse eingetragen hat. Bekommst du eine Fehlermeldung, stimmen meist Name, Geburtsdatum oder E-Mail nicht genau mit den Vereinsdaten überein.</p>
+  </div>
+</section>
+
+<footer>Datenschutz: Auf dieser Seite sind nur Namen sichtbar. Die eingegebenen Adressen sieht nur die Vereinsverwaltung. Sie werden ausschließlich in nuLiga (Verbandsregister des BKB) eingetragen und nicht anderweitig genutzt oder weitergegeben.</footer>
+
+<iframe name="sink" id="sink" class="sr" title="Senden" tabindex="-1" aria-hidden="true"></iframe>
+
+<script>
+/* ================================================================
+   HIER den „vorausgefüllten Link“ deines Google-Formulars einfügen
+   (Anleitung siehe Chat). Erste Frage = Name, zweite Frage = E-Mail.
+   ================================================================ */
+const GOOGLE_FORM_LINK = "https://docs.google.com/forms/d/e/1FAIpQLSdEgmZ3q7ScXx1Otjf0OdODlRwC2xf-Uig-TPvx0zKm3UaP2g/viewform?usp=pp_url&entry.733123381=test&entry.62142337=test";
+
+/* Eintragen bis spätestens (wird oben auf der Seite angezeigt) */
+const DEADLINE = "Mittwoch, 23. Dezember 2026";
+
+/* Mitgliederliste: [Nachname, Vorname] */
+const MEMBERS = [["Alexandrow", "Sebastian"], ["Bail", "Jonas"], ["Bail", "Liana"], ["Benedikt", "Carlos"], ["Burbach", "Wolfgang"], ["Dierßen", "Leon"], ["Dietz", "Linus"], ["Dietz", "Moritz"], ["Dietz", "Niklas"], ["Dikran", "Krikkorian"], ["Eberlein-Braun", "Katharina"], ["Elflein", "Finn"], ["Elflein", "Frieda"], ["Elflein", "Otelo"], ["Endres", "Richard"], ["Escobar Wilbert", "Nuria"], ["Escobar Wilbert", "Oscar"], ["Fried", "Max"], ["Giersig", "Helen"], ["Giersig", "Nico"], ["Goldes", "Lena"], ["Himaj", "Lion"], ["Hofmann", "Helmut"], ["Hoossini", "Zahra"], ["Huang", "Aria"], ["Huang", "Felicia"], ["Huang", "Jie"], ["Jacob", "Oliver"], ["Jakubec", "Julia"], ["Kirschal", "Milla"], ["Knauer", "Kate"], ["Koch", "Jakob"], ["Koch", "Philipp"], ["Kraus", "Achim"], ["Kraus", "Axl"], ["Kreutzfeld", "Alexandra"], ["Krikava", "Johanna"], ["Kröner", "Keno"], ["Kropf", "Carl"], ["Kropf", "Curt"], ["Laadi-Ziati", "Salma"], ["Laadj Ziati", "Yusra"], ["Lang", "Dr. Dieter"], ["Loch", "Jonas"], ["Lohbreier", "Ben"], ["Lohbreier", "Prof.Dr.Jan"], ["Lunz", "Lucy"], ["Malungo", "Kiesse"], ["Maslah Abdi", "Adam"], ["Medelnik", "Dr. Jürgen"], ["Mohamed Ali Adaawe", "Abdirahman"], ["Nassar", "Karim"], ["Nelson", "Aleena"], ["Oeckl", "Maximilian"], ["Pagan", "Alexander David"], ["Pagan", "Daniel"], ["Pagan", "Lukas"], ["Pryimak", "Kira"], ["Reinwand", "Katrin"], ["Rusticeanu", "Dr. Monica Alexandrina"], ["Schmeiser", "Udo"], ["Schmidt", "Daniel"], ["Schmidtlein", "Tino"], ["Schönau", "Dr. Kristin"], ["Schönau", "Emilia"], ["Schorr", "Hubert"], ["Schröter", "Ina"], ["Schürmann", "Emil"], ["Schürmann", "Lars"], ["Schürmann", "Sebastian"], ["Schwarz", "Celina"], ["Schwarzmann", "Lea"], ["Siegert", "Alexander"], ["Vollmayer", "Markus"], ["Wojciechowski", "Franciszek"], ["Zahariev", "Aleksandar"]];
+
+document.getElementById("dl").textContent = DEADLINE;
+
+/* ---------- Formular-Verbindung ---------- */
+let ACTION = null, E_NAME = null, E_MAIL = null;
+try {
+  if (GOOGLE_FORM_LINK) {
+    const u = new URL(GOOGLE_FORM_LINK);
+    const ids = [...u.searchParams.keys()].filter(k => /^entry\.\d+$/.test(k));
+    if (ids.length >= 2 && /docs\.google\.com\/forms\//.test(u.href)) {
+      ACTION = u.origin + u.pathname.replace(/\/viewform$/, "/formResponse");
+      [E_NAME, E_MAIL] = ids;
+    }
+  }
+} catch (e) {}
+if (!ACTION) document.getElementById("notice").style.display = "block";
+
+/* ---------- Suche ---------- */
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+const foldOe = s => s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+const people = MEMBERS.map(([nn, vn]) => {
+  const full = vn + " " + nn;
+  const words = new Set([...fold(full).split(/[\s.\-]+/), ...foldOe(full).split(/[\s.\-]+/)].filter(Boolean));
+  return { id: nn + ", " + vn, label: full, nn, vn, words: [...words] };
+}).sort((a, b) => a.id.localeCompare(b.id, "de"));
+
+const $ = id => document.getElementById(id);
+const q = $("q"), list = $("list");
+let hits = [], active = -1, chosen = null;
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function highlight(label, tokens){
+  // markiert Wortanfänge, die zu einem Suchbegriff passen
+  return label.split(/(\s+)/).map(w => {
+    const f = fold(w), fo = foldOe(w);
+    const t = tokens.find(t => f.startsWith(t) || fo.startsWith(t));
+    if (!t) return esc(w);
+    let n = 0;
+    if (f.startsWith(t)) n = Math.min(w.length, t.length);
+    else { let acc = 0; while (n < w.length && acc < t.length) { acc += foldOe(w[n]).length; n++; } }
+    return "<mark>" + esc(w.slice(0, n)) + "</mark>" + esc(w.slice(n));
+  }).join("");
+}
+
+function search(){
+  const raw = q.value.trim();
+  const tokens = fold(raw).split(/[\s,.\-]+/).filter(Boolean);
+  active = -1;
+  if (raw.replace(/\s/g,"").length < 2) { close(); return; }
+  hits = people.filter(p => tokens.every(t => p.words.some(w => w.startsWith(t)))).slice(0, 6);
+  if (!hits.length) {
+    list.innerHTML = '<li class="empty">Kein Treffer. Prüfe die Schreibweise oder versuche nur den Vor- bzw. Nachnamen. Wenn du schon eine Adresse beim Verein hinterlegt hast, steht dein Name hier nicht.</li>';
+  } else {
+    list.innerHTML = hits.map((p, i) =>
+      `<li role="option" id="opt${i}" data-i="${i}" aria-selected="false">${highlight(p.label, tokens)}</li>`).join("");
+  }
+  list.classList.add("open"); q.setAttribute("aria-expanded","true");
+}
+function close(){ list.classList.remove("open"); list.innerHTML=""; q.setAttribute("aria-expanded","false"); }
+function mark(i){
+  [...list.querySelectorAll("li[role=option]")].forEach((li, k) => li.setAttribute("aria-selected", k === i));
+  active = i; q.setAttribute("aria-activedescendant", i >= 0 ? "opt"+i : "");
+}
+function choose(p){
+  chosen = p; close();
+  $("chosenName").textContent = p.label;
+  $("searchWrap").style.display = "none"; $("qHint").style.display = "none";
+  $("chosen").classList.add("show"); $("qMsg").textContent = "";
+  $("mail").focus();
+}
+$("change").onclick = () => {
+  chosen = null; $("chosen").classList.remove("show");
+  $("searchWrap").style.display = ""; $("qHint").style.display = "";
+  q.value = ""; q.focus();
+};
+q.addEventListener("input", search);
+q.addEventListener("keydown", e => {
+  if (!list.classList.contains("open") || !hits.length) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); mark((active + 1) % hits.length); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); mark((active - 1 + hits.length) % hits.length); }
+  else if (e.key === "Enter") { e.preventDefault(); choose(hits[active >= 0 ? active : 0]); }
+  else if (e.key === "Escape") close();
+});
+list.addEventListener("mousedown", e => {
+  const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(hits[+li.dataset.i]); }
+});
+q.addEventListener("blur", () => setTimeout(close, 120));
+
+/* ---------- Prüfen & Absenden ---------- */
+const mailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const m1 = $("mail").value.trim(), m2 = $("mail2").value.trim();
+  let bad = false;
+  $("qMsg").textContent = chosen ? "" : (bad = true, "Bitte wähle deinen Namen aus der Liste aus.");
+  $("mailMsg").textContent = mailOk(m1) ? "" : (bad = true, "Bitte gib eine gültige E-Mail-Adresse ein.");
+  $("mail2Msg").textContent = (m1.toLowerCase() === m2.toLowerCase()) ? "" : (bad = true, "Die beiden Adressen stimmen nicht überein.");
+  $("okMsg").textContent = $("ok").checked ? "" : (bad = true, "Bitte bestätige die Einwilligung.");
+  $("mail").classList.toggle("invalid", !mailOk(m1));
+  $("mail2").classList.toggle("invalid", m1.toLowerCase() !== m2.toLowerCase());
+  if (bad) return;
+
+  if (!ACTION) { finish(true); return; }
+  const btn = $("send"); btn.disabled = true; btn.textContent = "Wird gesendet …";
+  const form = document.createElement("form");
+  form.method = "POST"; form.action = ACTION; form.target = "sink"; form.style.display = "none";
+  for (const [k, v] of [[E_NAME, chosen.id], [E_MAIL, m1]]) {
+    const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; form.appendChild(i);
+  }
+  document.body.appendChild(form);
+  let done = false;
+  $("sink").onload = () => { if (!done) { done = true; finish(false); } };
+  setTimeout(() => { if (!done) { done = true; finish(false); } }, 4000);
+  form.submit();
+});
+
+function finish(demo){
+  $("card").innerHTML = `
+    <div class="done">
+      <div class="big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Danke, ${esc(chosen.label)}!</h2>
+      <p>${demo ? "Testmodus: Es wurde nichts gespeichert." : "Deine Adresse ist angekommen. Sie wird in den Weihnachtsferien in nuLiga eingetragen. Danach kannst du dich registrieren, wie unten gezeigt."}</p>
+      <button class="primary" onclick="location.reload()">Weitere Person eintragen</button>
+    </div>`;
+  setPerson(chosen.vn, chosen.nn, LAST_MAIL);
+  $("gLead").textContent = "Nach den Weihnachtsferien, wenn deine Adresse in nuLiga eingetragen ist, registrierst du dich so auf der Homepage des BKB:";
+  openGuide();
+  setTimeout(() => $("guide").scrollIntoView({behavior:"smooth", block:"start"}), 150);
+}
+
+/* ================================================================
+   Animierte Anleitung: karate-bayern.de → Login → Neuregistrierung
+   ================================================================ */
+let LAST_MAIL = "";
+$("mail").addEventListener("input", e => LAST_MAIL = e.target.value.trim());
+const P = { vn: "Max", nn: "Mustermann", em: "deine@adresse.de" };
+function setPerson(vn, nn, em){
+  P.vn = vn; P.nn = nn; P.em = em || P.em;
+  $("d-vn").textContent = vn; $("d-nn").textContent = nn; $("d-em").textContent = P.em;
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vp = $("vp"), cur = $("cur"), rip = $("rip");
+const scenes = [...vp.querySelectorAll(".scene")];
+const STEPS = [
+  { s:0, url:"karate-bayern.de", cap:"Öffne <b>karate-bayern.de</b> und klicke ganz oben in der dunklen Leiste auf <b>„Login“</b>." },
+  { s:1, url:"bkb-karate.liga.nu", cap:"Du landest im Vereinsservicesystem des BKB. Klicke im Login-Kasten auf <b>„Neuregistrierung...“</b>." },
+  { s:2, url:"karatede-id.liga.nu/oauth2/registration", cap:"Trag Vorname, Nachname, Geburtsdatum, deine E-Mail-Adresse und als Verein <b>10109</b> ein. Dann auf <b>„Registrieren“</b> klicken." },
+  { s:3, url:"Dein E-Mail-Postfach", cap:"Deine Zugangsdaten kommen per E-Mail. Schau auch im Spam-Ordner nach." },
+  { s:1, url:"bkb-karate.liga.nu", cap:"Fertig! Ab jetzt meldest du dich mit deiner <b>E-Mail-Adresse als User</b> und deinem Passwort an." }
+];
+let step = 0, playing = true, token = 0, opened = false;
+
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
+function guard(t){ if (t !== token) throw "stop"; }
+function pos(el){
+  const a = el.getBoundingClientRect(), b = vp.getBoundingClientRect();
+  return [a.left - b.left + Math.min(a.width * .5, 60), a.top - b.top + a.height * .55];
+}
+async function moveTo(el, t){ const [x,y] = pos(el); cur.style.transform = `translate(${x}px,${y}px)`; await sleep(950); guard(t); }
+async function click(el, t){
+  const [x,y] = pos(el); rip.style.left = x+"px"; rip.style.top = y+"px";
+  rip.classList.remove("go"); void rip.offsetWidth; rip.classList.add("go");
+  el.classList.add("hot"); await sleep(550); guard(t);
+}
+async function type(el, text, t, ph){
+  el.classList.add("focus"); el.innerHTML = "";
+  if (ph) { el.innerHTML = "<em>" + esc(text) + "</em>"; await sleep(500); guard(t); el.classList.remove("focus"); return; }
+  for (const ch of text) { el.textContent += ch; await sleep(reduce ? 0 : 55); guard(t); }
+  await sleep(150); el.classList.remove("focus");
+}
+function reset(){
+  vp.querySelectorAll(".hot").forEach(e => e.classList.remove("hot"));
+  vp.querySelectorAll(".inp").forEach(e => { e.textContent = ""; e.classList.remove("focus"); });
+  $("m-row").classList.remove("in");
+}
+function show(i){
+  const st = STEPS[i];
+  scenes.forEach((s, k) => s.classList.toggle("on", k === st.s));
+  $("urlText").textContent = st.url;
+  $("cap").innerHTML = `<span class="n">${i+1}</span>` + st.cap;
+  [...$("pDots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+}
+async function run(i){
+  const t = ++token; step = i; reset(); show(i);
+  try {
+    if (i === 0) { cur.style.transform = "translate(160px,220px)"; await sleep(700); guard(t);
+      await moveTo($("t-login"), t); await click($("t-login"), t); }
+    if (i === 1) { cur.style.transform = "translate(140px,90px)"; await sleep(600); guard(t);
+      await moveTo($("t-neu"), t); await click($("t-neu"), t); }
+    if (i === 2) { cur.style.transform = "translate(330px,260px)"; await sleep(300); guard(t);
+      await type($("f-vn"), P.vn, t); await type($("f-nn"), P.nn, t);
+      await type($("f-gd"), "dein Geburtsdatum", t, true);
+      await type($("f-em"), P.em, t); await type($("f-ve"), "10109", t);
+      await moveTo($("f-reg"), t); await click($("f-reg"), t); }
+    if (i === 3) { cur.style.transform = "translate(330px,250px)"; await sleep(500); guard(t);
+      $("m-row").classList.add("in"); await sleep(700); guard(t);
+      await moveTo($("m-row"), t); await click($("m-row"), t); }
+    if (i === 4) { cur.style.transform = "translate(250px,40px)"; await sleep(300); guard(t);
+      await type($("t-user"), P.em, t); await type($("t-pw"), "••••••••", t);
+      await moveTo($("t-anmelden"), t); await click($("t-anmelden"), t); }
+    await sleep(2200); guard(t);
+    if (playing) run((i + 1) % STEPS.length);
+  } catch (e) { if (e !== "stop") throw e; }
+}
+STEPS.forEach((_, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Schritt " + (i+1));
+  b.onclick = () => run(i); $("pDots").appendChild(b);
+});
+$("pPrev").onclick = () => run((step - 1 + STEPS.length) % STEPS.length);
+$("pNext").onclick = () => run((step + 1) % STEPS.length);
+$("pPlay").onclick = () => {
+  playing = !playing;
+  $("pPlay").textContent = playing ? "❚❚" : "▶"; $("pPlay").setAttribute("aria-label", playing ? "Pause" : "Abspielen");
+  if (playing) run(step); else token++;
+};
+function openGuide(){
+  $("gBody").hidden = false; $("gToggle").setAttribute("aria-expanded","true"); $("gToggle").style.display = "none";
+  if (!opened) { opened = true; playing = true; run(0); } else run(0);
+}
+$("gToggle").onclick = openGuide;
+</script>
+</body>
+</html>
